@@ -29,7 +29,7 @@ export class KoreanBookSearchSettingTab extends PluginSettingTab {
 					desc.appendText(text('apiKeyDesc') + ' ');
 					desc.createEl('a', { text: text('apiKeyLink'), href: API_KEY_PAGE });
 				}),
-				// Stores the name of a secret in Obsidian's secret storage, not the key itself.
+				// Stores the name of a secret in Obsidian's keychain, not the key itself.
 				control: { type: 'secret', key: 'apiKeySecret' },
 			},
 			{
