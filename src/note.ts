@@ -1,0 +1,49 @@
+import { App, moment, normalizePath, TFile } from 'obsidian';
+import { bookFrontmatter, noteTitle } from './frontmatter';
+import type { Settings } from './settings';
+import type { BookMetadata } from './types';
+
+export type FillResult = 'done' | 'writeFailed' | 'renameFailed';
+
+/** Writes the book into the note's frontmatter, then renames the note to the book's title. */
+export const fillNote = async (app: App, file: TFile, book: BookMetadata, settings: Settings): Promise<FillResult> => {
+	const fields = bookFrontmatter(book, settings, moment().format('YYYY-MM-DD'));
+	try {
+		await app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
+			Object.assign(frontmatter, fields);
+		});
+	} catch {
+		// processFrontMatter throws when the note's existing frontmatter is not valid YAML.
+		return 'writeFailed';
+	}
+
+	try {
+		const folder = file.parent?.path ?? '/';
+		const wanted = normalizePath(`${folder}/${safeFileName(noteTitle(book, settings.splitSubtitle))}.md`);
+		const path = freePath(app, file, wanted);
+		// renameFile, unlike vault.rename, updates links to the note.
+		if (path !== file.path) await app.fileManager.renameFile(file, path);
+		return 'done';
+	} catch {
+		return 'renameFailed';
+	}
+};
+
+/** `path`, or "name 1.md", "name 2.md"… when another note already has that name (e.g. a second 데미안). */
+const freePath = (app: App, file: TFile, path: string): string => {
+	// Ignores case: on macOS and Windows "Clean Code.md" and "clean code.md" are the same file.
+	const taken = new Set(
+		app.vault
+			.getFiles()
+			.filter(other => other !== file)
+			.map(other => other.path.toLowerCase()),
+	);
+	if (!taken.has(path.toLowerCase())) return path;
+	const base = path.slice(0, -'.md'.length);
+	let n = 1;
+	while (taken.has(`${base} ${n}.md`.toLowerCase())) n++;
+	return `${base} ${n}.md`;
+};
+
+// Characters that file names cannot contain on some platforms.
+const safeFileName = (title: string): string => title.replace(/[\\/:*?"<>|]/g, '_');
