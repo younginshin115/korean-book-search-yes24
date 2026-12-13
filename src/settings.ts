@@ -8,7 +8,8 @@ export interface CustomField {
 }
 
 export interface Settings {
-	apiKey: string;
+	/** Name of the secret in Obsidian's secret storage that holds the YES24 API key. */
+	apiKeySecret: string;
 	readingFields: Record<ReadingField, boolean>;
 	/** On: the subtitle goes in `subTitle`. Off: it is joined to the title ("제목 - 부제목"). */
 	splitSubtitle: boolean;
@@ -18,7 +19,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-	apiKey: '',
+	apiKeySecret: '',
 	readingFields: { myRate: true, status: true, startReadDate: true, finishReadDate: false },
 	splitSubtitle: true,
 	highQualityCover: false,

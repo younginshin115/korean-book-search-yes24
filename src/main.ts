@@ -3,6 +3,7 @@ import { BookSuggestModal } from './bookSuggestModal';
 import { text, type MessageKey } from './i18n';
 import { fillNote, type FillResult } from './note';
 import { type Settings, withDefaults } from './settings';
+import { KoreanBookSearchSettingTab } from './settingTab';
 import { searchBooks, toSearchQuery, type SearchError } from './yes24Service';
 
 const searchErrorMessage: Record<SearchError, MessageKey> = {
@@ -29,6 +30,7 @@ export default class KoreanBookSearchPlugin extends Plugin {
 			name: text('fillCommand'),
 			callback: () => void this.fillActiveNote(),
 		});
+		this.addSettingTab(new KoreanBookSearchSettingTab(this.app, this));
 	}
 
 	async saveSettings() {
@@ -42,7 +44,8 @@ export default class KoreanBookSearchPlugin extends Plugin {
 			new Notice(text('openNote'));
 			return;
 		}
-		const { apiKey } = this.settings;
+		const { apiKeySecret } = this.settings;
+		const apiKey = apiKeySecret ? this.app.secretStorage.getSecret(apiKeySecret) : null;
 		if (!apiKey) {
 			new Notice(text('apiKeyMissing'));
 			return;
