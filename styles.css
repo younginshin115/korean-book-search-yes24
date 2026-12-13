@@ -1,0 +1,27 @@
+.kbs-suggestion {
+	display: flex;
+	gap: var(--size-4-3);
+	align-items: flex-start;
+}
+
+.kbs-cover {
+	flex: 0 0 40px;
+	width: 40px;
+	height: 58px;
+	object-fit: cover;
+	border-radius: var(--radius-s);
+	background-color: var(--background-modifier-border);
+}
+
+.kbs-info {
+	min-width: 0;
+}
+
+.kbs-title {
+	font-weight: var(--font-semibold);
+}
+
+.kbs-meta {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
