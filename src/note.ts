@@ -45,5 +45,5 @@ const freePath = (app: App, file: TFile, path: string): string => {
 	return `${base} ${n}.md`;
 };
 
-// Characters that file names cannot contain on some platforms.
-const safeFileName = (title: string): string => title.replace(/[\\/:*?"<>|]/g, '_');
+// Characters that file names cannot contain on some platforms, and ones that break [[links]] (# heading, ^ block, [ ]).
+const safeFileName = (title: string): string => title.replace(/[\\/:*?"<>|#^[\]]/g, '_');
