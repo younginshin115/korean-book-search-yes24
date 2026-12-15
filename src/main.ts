@@ -1,4 +1,4 @@
-import { Notice, Plugin } from 'obsidian';
+import { Notice, Plugin, type TFile } from 'obsidian';
 import { BookSuggestModal } from './bookSuggestModal';
 import { text, type MessageKey } from './i18n';
 import { fillNote, type FillResult } from './note';
@@ -28,7 +28,13 @@ export default class KoreanBookSearchPlugin extends Plugin {
 		this.addCommand({
 			id: 'update-frontmatter',
 			name: text('fillCommand'),
-			callback: () => void this.fillActiveNote(),
+			// Listed in the command palette only while a Markdown note is active.
+			checkCallback: checking => {
+				const file = this.activeNote();
+				if (!file) return false;
+				if (!checking) void this.fillNote(file);
+				return true;
+			},
 		});
 		this.addSettingTab(new KoreanBookSearchSettingTab(this.app, this));
 	}
@@ -37,13 +43,23 @@ export default class KoreanBookSearchPlugin extends Plugin {
 		await this.saveData(this.settings);
 	}
 
-	/** Searches YES24 for the active note's title and fills the note with the book the user picks. */
-	private async fillActiveNote() {
+	private activeNote(): TFile | null {
 		const file = this.app.workspace.getActiveFile();
-		if (!file || file.extension !== 'md') {
+		return file?.extension === 'md' ? file : null;
+	}
+
+	/** For the ribbon icon, which is always shown: says so when no Markdown note is active. */
+	private async fillActiveNote() {
+		const file = this.activeNote();
+		if (!file) {
 			new Notice(text('openNote'));
 			return;
 		}
+		await this.fillNote(file);
+	}
+
+	/** Searches YES24 for the note's title and fills the note with the book the user picks. */
+	private async fillNote(file: TFile) {
 		const { apiKeySecret } = this.settings;
 		const apiKey = apiKeySecret ? this.app.secretStorage.getSecret(apiKeySecret) : null;
 		if (!apiKey) {
