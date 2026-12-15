@@ -25,7 +25,7 @@ An Obsidian plugin that looks up a book on [YES24](https://www.yes24.com), a Kor
 ## API key
 
 1. Sign in to the [YES24 developer center](https://developers.yes24.com/docs/apikey) with your YES24 account and get an API key by accepting its terms.
-2. In `Settings → Korean Book Search YES24 → API key`, add a secret, paste the key and select it.
+2. In `Settings → Korean Book Search YES24 → API key`, add the key to the keychain and select it.
 
 The key is kept in Obsidian's keychain and is not synced with your vault. If you use the vault on several devices, add it once on each. A key allows 5,000 searches a day, and the YES24 terms do not allow sharing it.
 
@@ -61,7 +61,7 @@ startReadDate: 2026-12-14
 ---
 ```
 
-`startReadDate` and `finishReadDate` are set to the day you pick the book.
+`startReadDate` and `finishReadDate` are set to the day you fill in the book info.
 
 ## Settings
 
@@ -77,8 +77,8 @@ startReadDate: 2026-12-14
 
 | Message | What to try |
 |---|---|
-| Open a Markdown note named after the book, then try again | Open a Markdown note and run it again. |
-| No API key | Check that you selected the API key in settings. If the vault came from another device, add the key on this device too. |
+| Open a Markdown note named after the book, then click again | Open a Markdown note and click the ribbon icon again. |
+| API key not found | Check that you selected the API key in settings. If the vault came from another device, add the key on this device too. |
 | Invalid API key | Copy the key from the developer center again and update the secret in the keychain. |
 | YES24 API rate limit reached | Try again in a moment. If you hit the daily limit, it resets at midnight Korea time. |
 | Could not search YES24 | Check your internet connection and try again in a moment. |
