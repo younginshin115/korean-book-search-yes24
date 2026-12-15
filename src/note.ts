@@ -20,7 +20,7 @@ export const fillNote = async (app: App, file: TFile, book: BookMetadata, settin
 	try {
 		const folder = file.parent?.path ?? '/';
 		const wanted = normalizePath(`${folder}/${safeFileName(noteTitle(book, settings.splitSubtitle))}.md`);
-		const path = freePath(app, file, wanted);
+		const path = freePath(file, wanted);
 		// renameFile, unlike vault.rename, updates links to the note.
 		if (path !== file.path) await app.fileManager.renameFile(file, path);
 		return 'done';
@@ -30,13 +30,11 @@ export const fillNote = async (app: App, file: TFile, book: BookMetadata, settin
 };
 
 /** `path`, or "name 1.md", "name 2.md"… when another note already has that name (e.g. a second 데미안). */
-const freePath = (app: App, file: TFile, path: string): string => {
+const freePath = (file: TFile, path: string): string => {
+	// The note stays in its folder, so only that folder's entries can clash.
 	// Ignores case: on macOS and Windows "Clean Code.md" and "clean code.md" are the same file.
 	const taken = new Set(
-		app.vault
-			.getFiles()
-			.filter(other => other !== file)
-			.map(other => other.path.toLowerCase()),
+		(file.parent?.children ?? []).filter(other => other !== file).map(other => other.path.toLowerCase()),
 	);
 	if (!taken.has(path.toLowerCase())) return path;
 	const base = path.slice(0, -'.md'.length);
