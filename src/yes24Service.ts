@@ -106,11 +106,12 @@ export const searchBooks = async (title: string, apiKey: string): Promise<Search
 			headers: { 'X-Api-Key': apiKey },
 			throw: false,
 		});
-		const data = response.json as Yes24Response;
-
-		if (response.status === 404 && data?.errorCode === 'SEARCH_001') return { ok: true, books: [] };
+		// Check the status before reading the body: an error body may not be JSON.
 		if (response.status === 401) return { ok: false, error: 'invalidKey' };
 		if (response.status === 429) return { ok: false, error: 'rateLimited' };
+
+		const data = response.json as Yes24Response;
+		if (response.status === 404 && data?.errorCode === 'SEARCH_001') return { ok: true, books: [] };
 		if (response.status !== 200 || !data?.success) return { ok: false, error: 'failed' };
 
 		const books = (data.data?.items ?? []).map(toBook).filter((book): book is BookMetadata => book !== null);
