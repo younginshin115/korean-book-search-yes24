@@ -4,6 +4,7 @@ import { text, type MessageKey } from './i18n';
 import { fillNote, type FillResult } from './note';
 import { type Settings, withDefaults } from './settings';
 import { KoreanBookSearchSettingTab } from './settingTab';
+import type { BookMetadata } from './types';
 import { searchBooks, toSearchQuery, type SearchError } from './yes24Service';
 
 const searchErrorMessage: Record<SearchError, MessageKey> = {
@@ -76,10 +77,12 @@ export default class KoreanBookSearchPlugin extends Plugin {
 			new Notice(text('noResults'));
 			return;
 		}
-		new BookSuggestModal(this.app, result.books, book => {
-			void fillNote(this.app, file, book, this.settings).then(outcome => {
-				new Notice(text(fillResultMessage[outcome]));
-			});
-		}).open();
+		new BookSuggestModal(this.app, result.books, book => void this.fillWith(file, book)).open();
+	}
+
+	/** Fills the note with the picked book and reports how it went. */
+	private async fillWith(file: TFile, book: BookMetadata) {
+		const outcome = await fillNote(this.app, file, book, this.settings);
+		new Notice(text(fillResultMessage[outcome]));
 	}
 }
