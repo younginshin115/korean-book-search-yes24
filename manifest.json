@@ -2,7 +2,7 @@
 	"id": "korean-book-search-yes24",
 	"name": "Korean Book Search YES24",
 	"version": "1.0.0",
-	"minAppVersion": "1.13.2",
+	"minAppVersion": "1.14.0",
 	"description": "Search YES24 for the book in a note's title, pick the edition from the results, and fill the note's frontmatter with its details.",
 	"author": "younginshin115",
 	"authorUrl": "https://github.com/younginshin115",
