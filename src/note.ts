@@ -43,5 +43,11 @@ const freePath = (file: TFile, path: string): string => {
 	return `${base} ${n}.md`;
 };
 
-// Characters that file names cannot contain on some platforms, and ones that break [[links]] (# heading, ^ block, [ ]).
-const safeFileName = (title: string): string => title.replace(/[\\/:*?"<>|#^[\]]/g, '_');
+/**
+ * Replaces characters that file names cannot contain on some platforms, and ones that break [[links]] (# heading, ^ block, [ ]).
+ * Drops leading dots, since Obsidian hides files whose names start with one (".NET 입문" -> "NET 입문").
+ */
+const safeFileName = (title: string): string =>
+	title
+		.replace(/[\\/:*?"<>|#^[\]]/g, '_')
+		.replace(/^[.\s]+/, '') || '_';
