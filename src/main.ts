@@ -33,7 +33,7 @@ export default class KoreanBookSearchPlugin extends Plugin {
 			checkCallback: checking => {
 				const file = this.activeNote();
 				if (!file) return false;
-				if (!checking) void this.fillNote(file);
+				if (!checking) void this.findBook(file);
 				return true;
 			},
 		});
@@ -56,11 +56,11 @@ export default class KoreanBookSearchPlugin extends Plugin {
 			new Notice(text('openNote'));
 			return;
 		}
-		await this.fillNote(file);
+		await this.findBook(file);
 	}
 
-	/** Searches YES24 for the note's title and fills the note with the book the user picks. */
-	private async fillNote(file: TFile) {
+	/** Searches YES24 for the note's title and lets the user pick the book; fillWith then fills the note. */
+	private async findBook(file: TFile) {
 		const { apiKeySecret } = this.settings;
 		const apiKey = apiKeySecret ? this.app.secretStorage.getSecret(apiKeySecret) : null;
 		if (!apiKey) {
