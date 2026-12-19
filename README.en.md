@@ -83,7 +83,7 @@ startReadDate: 2026-12-14
 | Reading fields | Whether to write `myRate` (0), `status` (읽는 중, "reading"), `startReadDate` and `finishReadDate`. Only `finishReadDate` is off by default. |
 | Split subtitle | On: the subtitle goes in `subTitle`. Off: `title` becomes `Title - Subtitle`, and so does the note name. |
 | High-quality cover | Uses a larger cover image. YES24 does not document this, so it may stop working. |
-| Custom fields | Keys and values written with every book you pick. |
+| Custom fields | Keys and values written when you fill in book info. |
 
 ## If you see this message
 
