@@ -1,6 +1,6 @@
 # Korean Book Search YES24
 
-노트 이름으로 [예스24](https://www.yes24.com)에서 책을 찾아, 고른 책의 정보를 노트 속성(frontmatter)에 채워 주는 Obsidian 플러그인입니다.
+노트 이름으로 [예스24](https://www.yes24.com)에서 책을 찾아, 고른 책의 정보를 노트 속성(프론트매터)에 채워 주는 Obsidian 플러그인입니다.
 
 [English](README.en.md)
 
