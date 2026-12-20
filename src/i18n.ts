@@ -20,7 +20,7 @@ const ko = {
 	apiKeyName: 'API 키',
 	apiKeyDesc: '예스24 개발자센터에서 발급받은 키를 Obsidian 키체인에 추가한 뒤 여기서 골라 주세요. 키체인은 동기화되지 않아서 기기마다 한 번씩 넣어야 합니다. 키는 다른 사람과 같이 쓸 수 없습니다.',
 	apiKeyLink: 'API 키 발급받기',
-	readingHeading: '읽기 기록 필드',
+	readingHeading: '읽기 기록 속성',
 	myRateDesc: '평점을 0으로 넣습니다.',
 	statusDesc: "읽기 상태를 '읽는 중'으로 넣습니다.",
 	startReadDateDesc: '읽기 시작한 날짜에 오늘 날짜를 넣습니다.',
@@ -30,11 +30,11 @@ const ko = {
 	splitSubtitleDesc: "켜면 부제목을 subTitle에 씁니다. 끄면 제목과 노트 이름 뒤에 ' - 부제목'이 붙습니다.",
 	highQualityCoverName: '고화질 표지',
 	highQualityCoverDesc: '더 큰 표지 이미지를 씁니다. 예스24 API 문서에 없는 방식이라 나중에 동작하지 않을 수 있습니다.',
-	customHeading: '직접 추가할 필드',
+	customHeading: '직접 추가할 속성',
 	customEmpty: '책 정보를 채울 때 함께 넣을 키와 값을 추가해 주세요.',
 	customKeyPlaceholder: '키',
 	customValuePlaceholder: '값',
-	customAdd: '필드 추가',
+	customAdd: '속성 추가',
 };
 
 export type MessageKey = keyof typeof ko;
