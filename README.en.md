@@ -13,8 +13,8 @@ An Obsidian plugin that looks up a book on [YES24](https://www.yes24.com), a Kor
 
 ## Before you start
 
-- **You need a YES24 account and an API key.** The key is free, and each person needs their own.
-- **It uses the internet.** A search sends the note name and your API key to the YES24 Open API (`apis.yes24.com`), and the result list loads cover images from YES24 (`image.yes24.com`). Nothing is sent anywhere else.
+- You need a free API key, which you get with a YES24 account. See [API key](#api-key).
+- A search sends the note name and your API key to the YES24 Open API (`apis.yes24.com`), and the result list loads cover images from YES24 (`image.yes24.com`).
 - Requires Obsidian 1.14.0 or later.
 
 ## Installation
