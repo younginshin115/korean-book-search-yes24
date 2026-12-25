@@ -39,7 +39,9 @@ A manually installed plugin does not update itself. When a new version is out, r
 1. Sign in to the [YES24 developer center](https://developers.yes24.com/docs/apikey) with your YES24 account and get an API key by accepting its terms.
 2. In `Settings → Korean Book Search YES24 → API key`, add the key to the keychain and select it.
 
-The key is kept in Obsidian's keychain and is not synced with your vault. If you use the vault on several devices, add it once on each. A key allows 5,000 searches a day, and the YES24 terms do not allow sharing it.
+- The key is kept in Obsidian's keychain and is not synced with your vault. If you use the vault on several devices, add it once on each.
+- A key allows 5,000 searches a day.
+- The YES24 terms do not allow sharing your key.
 
 ## Usage
 
