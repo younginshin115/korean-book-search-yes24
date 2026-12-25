@@ -29,7 +29,7 @@ An Obsidian plugin that looks up a book on [YES24](https://www.yes24.com), a Kor
 Use this if the plugin is not in the community plugin list.
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the latest [release](https://github.com/younginshin115/korean-book-search-yes24/releases).
-2. In your vault, create the folder `.obsidian/plugins/korean-book-search-yes24/` and put the three files in it. `.obsidian` is a hidden folder; in the macOS Finder, press `Cmd + Shift + .` to show it.
+2. In your vault, create the folder `.obsidian/plugins/korean-book-search-yes-twenty-four/` and put the three files in it. `.obsidian` is a hidden folder; in the macOS Finder, press `Cmd + Shift + .` to show it.
 3. Reopen Obsidian and turn on **Korean Book Search YES24** in `Settings → Community plugins`.
 
 A manually installed plugin does not update itself. When a new version is out, replace the three files in that folder and reopen Obsidian.

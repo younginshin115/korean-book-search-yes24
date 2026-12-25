@@ -29,7 +29,7 @@
 커뮤니티 플러그인 목록에서 찾을 수 없을 때 쓰는 방법입니다.
 
 1. [Releases](https://github.com/younginshin115/korean-book-search-yes24/releases)에서 최신 버전의 `main.js`, `manifest.json`, `styles.css`를 받습니다.
-2. 볼트 안에 `.obsidian/plugins/korean-book-search-yes24/` 폴더를 만들고 세 파일을 넣습니다. `.obsidian`은 숨김 폴더라서, macOS Finder에서는 `Cmd + Shift + .`을 눌러야 보입니다.
+2. 볼트 안에 `.obsidian/plugins/korean-book-search-yes-twenty-four/` 폴더를 만들고 세 파일을 넣습니다. `.obsidian`은 숨김 폴더라서, macOS Finder에서는 `Cmd + Shift + .`을 눌러야 보입니다.
 3. Obsidian을 다시 열고 `설정 → 커뮤니티 플러그인`에서 **Korean Book Search YES24**를 켭니다.
 
 직접 설치한 플러그인은 자동으로 업데이트되지 않습니다. 새 버전이 나오면 같은 폴더의 세 파일을 새 파일로 바꾸고 Obsidian을 다시 엽니다.
