@@ -1,4 +1,4 @@
-import { App, moment, normalizePath, TFile } from 'obsidian';
+import { App, normalizePath, TFile } from 'obsidian';
 import { bookFrontmatter, noteTitle } from './frontmatter';
 import type { Settings } from './settings';
 import type { BookMetadata } from './types';
@@ -7,7 +7,7 @@ export type FillResult = 'done' | 'writeFailed' | 'renameFailed';
 
 /** Writes the book into the note's frontmatter, then renames the note to the book's title. */
 export const fillNote = async (app: App, file: TFile, book: BookMetadata, settings: Settings): Promise<FillResult> => {
-	const fields = bookFrontmatter(book, settings, moment().format('YYYY-MM-DD'));
+	const fields = bookFrontmatter(book, settings, today());
 	try {
 		await app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
 			Object.assign(frontmatter, fields);
@@ -51,3 +51,10 @@ const safeFileName = (title: string): string =>
 	title
 		.replace(/[\\/:*?"<>|#^[\]]/g, '_')
 		.replace(/^[.\s]+/, '') || '_';
+
+/** Today's date on this device, as YYYY-MM-DD. */
+const today = (): string => {
+	const now = new Date();
+	const pad = (n: number) => String(n).padStart(2, '0');
+	return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
