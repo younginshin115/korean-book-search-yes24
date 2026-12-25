@@ -1,6 +1,6 @@
 {
 	"name": "korean-book-search-yes24",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Obsidian plugin that fills a note's frontmatter with book details from the YES24 Open API",
 	"main": "main.js",
 	"type": "module",
