@@ -100,9 +100,9 @@ startReadDate: 2026-12-14
 | Could not write the frontmatter | Check the note's existing frontmatter (between the `---` lines) for broken formatting. |
 | Book info added, but the note could not be renamed | The info is in; rename the note yourself. |
 
-## Coming from Korean Book Search
+## Background
 
-This is a separate plugin written from scratch; it contains no code from [Korean Book Search](https://github.com/lazerfit/korean-book-search). The frontmatter keys are the same, so existing notes and Dataview queries keep working. Only a `yes24Link` field is new.
+This plugin was inspired by [Korean Book Search](https://github.com/lazerfit/korean-book-search), which fills in book info from the Aladin API, and built anew to use the YES24 API. The original fills in the first search result right away; this plugin lets you pick the edition from a list. The frontmatter keys are the same as the original's, plus one new `yes24Link` field.
 
 ## Data source and license
 

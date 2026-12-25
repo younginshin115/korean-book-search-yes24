@@ -100,9 +100,9 @@ startReadDate: 2026-12-14
 | 속성을 쓰지 못했습니다 | 노트 맨 위의 기존 속성(`---` 사이)에 형식이 깨진 곳이 있는지 확인하세요. |
 | 책 정보는 채웠지만 노트 이름을 바꾸지 못했습니다 | 정보는 들어갔습니다. 노트 이름만 직접 바꾸세요. |
 
-## Korean Book Search를 쓰던 분께
+## 만든 배경
 
-이 플러그인은 [Korean Book Search](https://github.com/lazerfit/korean-book-search)의 코드를 쓰지 않고 새로 만든 별개의 플러그인입니다. 속성 이름이 원본과 같아서 기존 노트와 Dataview 쿼리를 그대로 쓸 수 있습니다. 새로 생기는 속성은 `yes24Link` 하나입니다.
+이 플러그인은 알라딘 API로 책 정보를 채우는 [Korean Book Search](https://github.com/lazerfit/korean-book-search)에서 아이디어를 얻어, 예스24 API를 쓰도록 새로 만들었습니다. 원본은 검색 결과의 첫 번째 책을 바로 채우지만, 이 플러그인은 목록에서 판본을 직접 고릅니다. 속성 이름은 원본과 같고, `yes24Link` 속성이 하나 더 생깁니다.
 
 ## 데이터 출처와 라이선스
 
